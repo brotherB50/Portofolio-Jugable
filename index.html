@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e19">
+  <meta name="description" content="Portfolio interactivo de desarrollo. Explora el estudio, consulta las fichas y encuentra el contacto.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Señor 00 — Mi mundo en código">
+  <meta property="og:description" content="Explora el estudio del Señor 00 o consulta directamente los proyectos, el perfil y el contacto.">
+  <title>Señor 00 — Mi mundo en código</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="datos.js"></script>
+  <script defer src="arte.js"></script>
+  <script defer src="juego.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="Señor 00, inicio">
+        <span class="brand-icon" aria-hidden="true">00</span>
+        <span>SEÑOR <b>00</b></span>
+      </a>
+      <nav aria-label="Principal">
+        <a data-nav="estudio" href="#estudio">Estudio</a>
+        <a data-nav="proyectos" href="#proyectos">Proyectos</a>
+        <a class="nav-contact" data-nav="contacto" href="#contacto">Contacto <span class="arrow-up-right" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div class="shell">
+      <div id="studio-view">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> PORTFOLIO INTERACTIVO</p>
+            <h1 id="hero-title"><span>SEÑOR</span> <strong>00</strong></h1>
+            <p class="subtitle">Mi mundo en código<span aria-hidden="true">_</span></p>
+            <p class="intro" id="intro"></p>
+            <div class="availability"><i aria-hidden="true"></i><span data-profile="availability"></span></div>
+            <div class="hero-actions">
+              <a class="button primary" href="#estudio" id="explore"><span class="play-icon" aria-hidden="true"></span> Explorar el estudio</a>
+              <a class="button secondary" href="#proyectos">Ver proyectos <span class="arrow-up-right" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <div id="game-view" class="console-column">
+            <section id="console" class="console" aria-label="Estudio digital interactivo">
+              <div class="console-top">
+                <span class="window-title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="console-title">ESTUDIO DEL SEÑOR 00</span></span>
+                <span class="console-state"><i aria-hidden="true"></i><span id="console-state">EN LÍNEA</span></span>
+              </div>
+              <div class="screen" id="screen">
+                <canvas width="384" height="288" id="world" tabindex="0" aria-label="Mapa del estudio. Usa WASD o las flechas y pulsa E junto a un objeto." aria-describedby="game-status">El mapa requiere Canvas. Puedes consultar el portfolio en Proyectos.</canvas>
+                <span class="screen-corner top-left" aria-hidden="true"></span><span class="screen-corner top-right" aria-hidden="true"></span>
+                <span class="screen-corner bottom-left" aria-hidden="true"></span><span class="screen-corner bottom-right" aria-hidden="true"></span>
+              </div>
+              <div class="console-controls">
+                <div class="keyboard-hint" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Mover</span><kbd>E</kbd><span>Interactuar</span></div>
+                <span class="touch-hint">Control táctil</span>
+                <button class="sound-button" id="sound" type="button" aria-label="Sonido opcional" aria-pressed="false"><span aria-hidden="true" class="speaker">◖</span> Sonido <span id="sound-state">OFF</span></button>
+              </div>
+              <div id="game-tools" hidden>
+                <p id="game-status" aria-live="polite"></p>
+                <div class="game-shortcuts">
+                  <div id="studio-shortcuts">
+                    <button class="text-button" type="button" data-detail="erebo">Laboratorio</button>
+                    <button class="text-button" type="button" data-detail="tunning"></button>
+                    <button class="text-button" type="button" data-detail="clickfast"></button>
+                    <button class="text-button" type="button" data-detail="perfil">Escritorio</button>
+                  </div>
+                  <button class="text-button" id="exit-mission" type="button" hidden>← Volver al estudio</button>
+                </div>
+                <div id="touch-controls" class="touch-controls">
+                  <div class="dpad" role="group" aria-label="Mover">
+                    <button type="button" data-direction="up" aria-label="Arriba">↑</button>
+                    <button type="button" data-direction="left" aria-label="Izquierda">←</button>
+                    <button type="button" data-direction="down" aria-label="Abajo">↓</button>
+                    <button type="button" data-direction="right" aria-label="Derecha">→</button>
+                  </div>
+                  <button type="button" id="touch-interact" class="button primary">Interactuar</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="discovery" aria-labelledby="discovery-title">
+          <div class="section-top">
+            <div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> DENTRO DEL ESTUDIO</p><h2 id="discovery-title">Elige tu zona<span aria-hidden="true">.</span></h2></div>
+            <a class="quiet-link" href="#proyectos">Todos los proyectos <span class="arrow-up-right" aria-hidden="true"></span></a>
+          </div>
+          <div id="zone-grid" class="zone-grid"></div>
+        </section>
+      </div>
+
+      <section id="portfolio-view" hidden aria-labelledby="portfolio-title">
+        <div class="portfolio-heading">
+          <a class="quiet-link" href="#estudio">← Explorar el estudio</a>
+          <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> PORTFOLIO DE <span data-profile="name"></span></p>
+          <h1 id="portfolio-title" tabindex="-1">Proyectos<span>.</span></h1>
+          <p id="portfolio-intro"></p>
+          <div class="availability"><i aria-hidden="true"></i><span data-profile="availability"></span></div>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+        <section id="contacto" class="profile-panel" aria-labelledby="contact-title">
+          <div id="profile-content"></div>
+          <div id="profile-links"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span><b>00</b> <span data-profile="name"></span> <span class="footer-divider">/</span> <span data-profile="location"></span></span>
+      <a class="quiet-link" data-linkedin>LinkedIn <span class="arrow-up-right" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <button type="button" class="close-button" aria-label="Cerrar ficha" autofocus>×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <noscript><p class="shell">Activa JavaScript para explorar el estudio y consultar el portfolio.</p></noscript>
+</body>
+</html>
